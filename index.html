@@ -1,44 +1,115 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Expense Tracker</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
 
-<div class="container">
-  <h1>💰 Expense Tracker</h1>
+  <main class="app-shell">
+    <section class="hero-card glass fade-up">
+      <div>
+        <p class="eyebrow">Personal Finance Dashboard</p>
+        <h1>Expense Tracker <span>Pro</span></h1>
+        <p class="hero-copy">Track spending, visualize categories, and stay under budget with a cleaner and more modern dashboard experience.</p>
+      </div>
+      <button class="theme-toggle" onclick="toggleMode()" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>
+        <span>Theme</span>
+      </button>
+    </section>
 
-  <button onclick="toggleMode()">🌙 Toggle Mode</button>
+    <section class="stats-grid fade-up delay-1">
+      <article class="stat-card income-card glass">
+        <p>Total Entries</p>
+        <h2 id="entryCount">0</h2>
+        <span>Transactions added</span>
+      </article>
+      <article class="stat-card balance-card glass">
+        <p>Net Balance</p>
+        <h2>₹<span id="balance">0</span></h2>
+        <span id="budgetStatus">Budget looks healthy</span>
+      </article>
+      <article class="stat-card spend-card glass">
+        <p>Top Category</p>
+        <h2 id="topCategory">—</h2>
+        <span>Highest total spend</span>
+      </article>
+    </section>
 
-  <div class="balance">
-    <h2>Balance: ₹<span id="balance">0</span></h2>
-  </div>
+    <section class="dashboard-grid fade-up delay-2">
+      <div class="panel glass form-panel">
+        <div class="panel-heading">
+          <h3>Add Expense</h3>
+          <p>Create a new transaction with category tracking.</p>
+        </div>
 
-  <div class="form">
-    <input type="text" id="desc" placeholder="Description">
-    <input type="number" id="amount" placeholder="Amount">
-    
-    <select id="category">
-      <option>Food</option>
-      <option>Travel</option>
-      <option>Shopping</option>
-      <option>Other</option>
-    </select>
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="desc">Description</label>
+            <input type="text" id="desc" placeholder="e.g. Swiggy dinner" />
+          </div>
 
-    <button onclick="addTransaction()">Add</button>
-  </div>
+          <div class="input-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" placeholder="e.g. 499" />
+          </div>
 
-  <h3>Transactions</h3>
-  <ul id="list"></ul>
+          <div class="input-group full-width">
+            <label for="category">Category</label>
+            <select id="category">
+              <option>Food</option>
+              <option>Travel</option>
+              <option>Shopping</option>
+              <option>Bills</option>
+              <option>Health</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
 
-  <button onclick="exportCSV()">Export CSV</button>
+        <div class="action-row">
+          <button class="primary-btn" onclick="addTransaction()">+ Add Transaction</button>
+          <button class="secondary-btn" onclick="exportCSV()">Export CSV</button>
+        </div>
+      </div>
 
-  <canvas id="chart"></canvas>
+      <div class="panel glass chart-panel">
+        <div class="panel-heading">
+          <h3>Category Breakdown</h3>
+          <p>Live distribution of your spending by category.</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart"></canvas>
+        </div>
+      </div>
+    </section>
 
-</div>
+    <section class="panel glass transactions-panel fade-up delay-3">
+      <div class="panel-heading transaction-heading">
+        <div>
+          <h3>Recent Transactions</h3>
+          <p>Manage entries and keep your budget under control.</p>
+        </div>
+        <span class="transaction-pill" id="transactionPill">0 records</span>
+      </div>
+      <ul id="list" class="transaction-list"></ul>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">📊</div>
+        <h4>No transactions yet</h4>
+        <p>Add your first expense to see insights, balance updates, and category analytics.</p>
+      </div>
+    </section>
+  </main>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
