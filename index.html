@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <h1>💰 Expense Tracker</h1>
+
+  <button onclick="toggleMode()">🌙 Toggle Mode</button>
+
+  <div class="balance">
+    <h2>Balance: ₹<span id="balance">0</span></h2>
+  </div>
+
+  <div class="form">
+    <input type="text" id="desc" placeholder="Description">
+    <input type="number" id="amount" placeholder="Amount">
+    
+    <select id="category">
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Shopping</option>
+      <option>Other</option>
+    </select>
+
+    <button onclick="addTransaction()">Add</button>
+  </div>
+
+  <h3>Transactions</h3>
+  <ul id="list"></ul>
+
+  <button onclick="exportCSV()">Export CSV</button>
+
+  <canvas id="chart"></canvas>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
